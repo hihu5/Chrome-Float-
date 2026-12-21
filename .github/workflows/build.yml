@@ -11,7 +11,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 default-jdk-headless
       - name: Build
         run: |
-          unzip -o ChromeFloat-project.zip
+          Z=$(find . -name '*.zip' | head -n 1)
+          if [ -z "$Z" ]; then echo "::error::File zip belum ada di repository"; exit 1; fi
+          unzip -o "$Z"
           J=/usr/lib/android-sdk/platforms/android-23/android.jar
           mkdir -p obj out
           aapt package -f -m -J src -M AndroidManifest.xml -S res -I $J
